@@ -1,0 +1,67 @@
+name: Multi-OS Testing - Alshifa Belim
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test-ubuntu:
+    name: Test on Ubuntu
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print start message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS information
+        run: |
+          echo "== uname -a =="
+          uname -a
+          echo "== /etc/os-release =="
+          cat /etc/os-release || true
+          echo "== lsb_release -a (if available) =="
+          lsb_release -a || true
+
+      - name: Create a test file
+        run: echo "Ubuntu test by Alshifa Sabbirkhan Belim" > test-ubuntu.txt
+
+      - name: Display test file contents
+        run: |
+          echo "== Contents of test-ubuntu.txt =="
+          cat test-ubuntu.txt
+
+      - name: Print completion message
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    name: Test on Windows
+    runs-on: windows-latest
+    steps:
+      - name: Print start message
+        shell: pwsh
+        run: Write-Output "Testing on Windows..."
+
+      - name: Display OS information
+        shell: pwsh
+        run: |
+          Write-Output "== [System.Environment]::OSVersion =="
+          [System.Environment]::OSVersion.VersionString
+          Write-Output "== Get-ComputerInfo (subset) =="
+          Get-ComputerInfo | Select-Object OsName, OsVersion, OsBuildNumber, OsArchitecture | Format-List
+          Write-Output "== ver =="
+          cmd /c ver
+
+      - name: Create a test file
+        shell: pwsh
+        run: 'Set-Content -Path test-windows.txt -Value "Windows test by Alshifa Sabbirkhan Belim"'
+
+      - name: Display test file contents
+        shell: pwsh
+        run: |
+          Write-Output "== Contents of test-windows.txt =="
+          Get-Content .\test-windows.txt
+
+      - name: Print completion message
+        shell: pwsh
+        run: Write-Output "Windows tests completed"
